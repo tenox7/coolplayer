@@ -40,7 +40,7 @@
 //
 // Module functions
 void CPP_OMAPLG_Uninitialise(CPs_CoDecModule* pModule);
-BOOL CPP_OMAPLG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD dwCookie, HWND hWndOwner);
+BOOL CPP_OMAPLG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD_PTR dwCookie, HWND hWndOwner);
 void CPP_OMAPLG_CloseFile(CPs_CoDecModule* pModule);
 void CPP_OMAPLG_Seek(CPs_CoDecModule* pModule, const int iNumerator, const int iDenominator);
 void CPP_OMAPLG_GetFileInfo(CPs_CoDecModule* pModule, CPs_FileInfo* pInfo);
@@ -383,7 +383,7 @@ void ProbeWinAmpModule(CPs_CoDecModule* pCoDec, const char* pcModulePath)
 						memcpy(pcExtensionCopy, pcLastExtensionStart, iExtensionLen);
 						pcExtensionCopy[iExtensionLen] = '\0';
 						
-						CPFA_AddFileAssociation(pCoDec, pcExtensionCopy, (DWORD)pNewPlugInModule);
+						CPFA_AddFileAssociation(pCoDec, pcExtensionCopy, (DWORD_PTR)pNewPlugInModule);
 						
 						free(pcExtensionCopy);
 						pcLastExtensionStart = pcExtensionCursor + 1;
@@ -393,7 +393,7 @@ void ProbeWinAmpModule(CPs_CoDecModule* pCoDec, const char* pcModulePath)
 				// Add last extension
 				
 				if (*pcLastExtensionStart)
-					CPFA_AddFileAssociation(pCoDec, pcLastExtensionStart, (DWORD)pNewPlugInModule);
+					CPFA_AddFileAssociation(pCoDec, pcLastExtensionStart, (DWORD_PTR)pNewPlugInModule);
 			}
 			
 			// Move cursor to next extension set
@@ -713,7 +713,7 @@ void SetupCurrentInputPluginModule(CPs_CoDec_WinAmpPlugin *pContext)
 //
 //
 //
-BOOL CPP_OMAPLG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD dwCookie, HWND hWndOwner)
+BOOL CPP_OMAPLG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD_PTR dwCookie, HWND hWndOwner)
 {
 	CPs_CoDec_WinAmpPlugin *pContext = (CPs_CoDec_WinAmpPlugin*)pModule->m_pModuleCookie;
 	CP_PlugInModule* pSelectedPlugInModule = (CP_PlugInModule*)dwCookie;

@@ -381,7 +381,7 @@ void CPL_AddSingleFile(CP_HPLAYLIST hPlaylist, const char* pcPath, const char* p
 		BOOL valid = FALSE;
 		CPs_PlayEngine* player = (CPs_PlayEngine*)globals.m_hPlayer;
 		CPs_PlayerContext* pContext = (CPs_PlayerContext*)player->m_pContext;
-		DWORD tempcookie;
+		DWORD_PTR tempcookie;
 		char *extension = NULL;
 
 		{

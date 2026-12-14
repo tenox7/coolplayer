@@ -63,7 +63,7 @@ typedef struct __CPs_CoDec_Ogg
 //
 // Module functions
 void CPP_OMOGG_Uninitialise(CPs_CoDecModule* pModule);
-BOOL CPP_OMOGG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD dwCookie, HWND hWndOwner);
+BOOL CPP_OMOGG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD_PTR dwCookie, HWND hWndOwner);
 void CPP_OMOGG_CloseFile(CPs_CoDecModule* pModule);
 void CPP_OMOGG_Seek(CPs_CoDecModule* pModule, const int iNumerator, const int iDenominator);
 void CPP_OMOGG_GetFileInfo(CPs_CoDecModule* pModule, CPs_FileInfo* pInfo);
@@ -153,7 +153,7 @@ long CPP_OMOGG_cbTell(void *file)
 //
 //
 //
-BOOL CPP_OMOGG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD dwCookie, HWND hWndOwner)
+BOOL CPP_OMOGG_OpenFile(CPs_CoDecModule* pModule, const char* pcFilename, DWORD_PTR dwCookie, HWND hWndOwner)
 {
 	vorbis_info *pInfo = NULL;
 	CPs_CoDec_Ogg *pContext = (CPs_CoDec_Ogg*)pModule->m_pModuleCookie;

@@ -124,7 +124,7 @@ void CPP_OMWV_Initialise(CPs_OutputModule* pModule, const CPs_FileInfo* pFileInf
 		mmErr = waveOutOpen(&pContext->m_hWaveOut,
 							WAVE_MAPPER,
 							&waveformatex,
-							(DWORD)pModule->m_evtBlockFree,
+							(DWORD_PTR)pModule->m_evtBlockFree,
 							0, CALLBACK_EVENT);
 		                    
 		// Trap error

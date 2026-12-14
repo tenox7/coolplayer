@@ -140,7 +140,7 @@ void CPI_Player__ReopenMixer(CP_HPLAYER hPlayer)
 		            
 		// Create a mixer control for volume (if we can)
 		
-		if (mixerOpen(&pPlayEngine->m_hVolumeMixer, (UINT)hWaveOut, (DWORD)pPlayEngine->m_hWndNotify, 0, CALLBACK_WINDOW | MIXER_OBJECTF_HWAVEOUT) == MMSYSERR_NOERROR)
+		if (mixerOpen(&pPlayEngine->m_hVolumeMixer, (UINT)hWaveOut, (DWORD_PTR)pPlayEngine->m_hWndNotify, 0, CALLBACK_WINDOW | MIXER_OBJECTF_HWAVEOUT) == MMSYSERR_NOERROR)
 		{
 			MIXERCAPS mixercaps;
 			DWORD dwLineID;

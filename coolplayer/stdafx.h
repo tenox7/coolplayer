@@ -21,6 +21,17 @@
 #include <shellapi.h>
 #include <io.h>
 
+/* the pointer-sized window words and types of 64-bit Windows (XP on ARM64): the SDK of NT 4.0 has only the
+   32-bit ones, which are the same thing there */
+#ifndef GWLP_USERDATA
+#define GWLP_USERDATA GWL_USERDATA
+#define DWLP_USER DWL_USER
+#define GetWindowLongPtr GetWindowLong
+#define SetWindowLongPtr SetWindowLong
+#define LONG_PTR LONG
+#define DWORD_PTR DWORD
+#endif
+
 #define sprintf wsprintf
 #define strcpy lstrcpy
 #define strcmp lstrcmp

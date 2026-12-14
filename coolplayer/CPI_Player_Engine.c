@@ -513,7 +513,7 @@ CPs_CoDecModule* OpenCoDec(CPs_PlayerContext* pContext, const char* pcFilename)
 	// const char* pcLastDot = NULL;
 	int iCoDecIDX = 0;
 	BOOL bOpenSucceeded;
-	DWORD dwCookie = 0;
+	DWORD_PTR dwCookie = 0;
 	
 	// Find  the extension
 	char *extension = NULL;
